@@ -30,11 +30,11 @@ cd Parser-for-Telegram-chats
 pip install -r requirements.txt
 Используйте код с осторожностью.
 3. Настройте API-ключи (.env):
-	• Получите api_id и api_hash на сайте my.telegram.org (раздел API development tools).
-	• Переименуйте файл .env.example в .env и впишите туда свои значения:env
+• Получите api_id и api_hash на сайте my.telegram.org (раздел API development tools).
+• Переименуйте файл .env.example в .env и впишите туда свои значения:env
 API_ID=12345678
-API_HASH=ваш_api_hash
-.
+API_HASH=ваш_api_hash.
+
 
 Запуск
 
