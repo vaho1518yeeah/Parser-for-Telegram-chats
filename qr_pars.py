@@ -1,44 +1,39 @@
 import asyncio
-from parser import HASH_ID, API_ID
+from parser1 import api_hash, api_id
 from telethon import TelegramClient
 from telethon.errors import SessionPasswordNeededError
+from colorama import init, Fore, Style
 
-api_id = API_ID
-api_hash = HASH_ID
-# Можно получить на telegram.org
+init(autoreset=True)
+ORANGE = "\033[38;2;255;140;0;0m"
 
-"""Здесь создается сессия для работы парсера через qr-код.
-   Он нужен чтобы работать через ваш Telegram аккаунт.
-   Дается ссылка для qr-кода чтобы на получить сам qr-код.
-   Вводить ссылку можно через люой специальный сайт для получение qr-кодов"""
-   
 
 async def main():
     client = TelegramClient('telethon_session', api_id, api_hash)
     await client.connect()
     
     if not await client.is_user_authorized():
-        print("\n Вход по qr-коду")
-        print("Сканируйте QR-код в приложении Telegram для авторизации через пк.")
+        print(Fore.GREEN +"\n Вход по qr-коду")
+        print(ORANGE + "Сканируйте QR-код в приложении Telegram для авторизации через пк.")
         
         qr = await client.qr_login()
-        print(f"Ссылка для qr-кода: {qr.url}\n")
+        print(Fore.BLUE + f"Ссылка для qr-кода: {qr.url}\n")
     
         
         while not await client.is_user_authorized():
             try:
                 await qr.wait(timeout=60)
             except asyncio.TimeoutError:
-                print("Время ожидания вышло")
+                print(Fore.RED + "Время ожидания вышло")
             except SessionPasswordNeededError:
-                print("Включена 2FA")
+                print(ORANGE + "Включена 2FA")
                 password = input("Введите пароль: ")
                 await client.sign_in(password=password)
                 break
         
-        print("Авторизация прошла, сессия создана")
+        print(Fore.GREEN + "Авторизация прошла, сессия создана")
     else:
-        print("Вы уже авторизованы")
+        print(ORANGE + "Вы уже авторизованы")
         
 if __name__ == "__main__":
     asyncio.run(main())

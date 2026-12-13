@@ -1,4 +1,5 @@
-venv/
+core/
 *.session
 *.session-journal
 __pycache__/
+.env

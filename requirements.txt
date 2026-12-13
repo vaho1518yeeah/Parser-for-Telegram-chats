@@ -4,3 +4,5 @@ pyaes==1.6.1
 pyasn1==0.6.5
 rsa==4.9.1
 Telethon==1.46.0
+colorama==0.4.6
+python-dotenv==1.2.4

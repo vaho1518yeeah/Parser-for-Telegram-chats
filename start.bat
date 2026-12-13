@@ -4,7 +4,7 @@ title Telegram Chat Parser
 
 if not exist "*.session" (
     echo [!] Файл сессии не найден. Запускаю авторизацию по QR-коду...
-    python auth.py
+    python qr_pars.py
 )
 
 echo [+] Запускаю парсер...
