@@ -34,7 +34,7 @@ pip install -r requirements.txt
 	• Переименуйте файл .env.example в .env и впишите туда свои значения:env
 API_ID=12345678
 API_HASH=ваш_api_hash
-Используйте код с осторожностью.
+.
 
 Запуск
 
